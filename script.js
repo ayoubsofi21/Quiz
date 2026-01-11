@@ -58,7 +58,8 @@ const answer = document.querySelectorAll(".answer");
 const suivant = document.querySelector(".suivant");
 const Recommence = document.querySelector(".Recommance");
 const S = document.querySelector(".score");
-console.log(S);
+
+// console.log(S);
 suivant.addEventListener("click", () => {
   counter++;
   if (counter >= questions.length) {
@@ -110,3 +111,27 @@ function Score() {
   S.textContent = `Score: ${compteur}/10`;
 }
 afficherQuestion();
+// add progress and time if click about suivant
+function ProgressWtimer() {
+  const time = document.getElementById("time");
+  const progress = document.querySelector(".progress-enner");
+  // const btnStart = document.querySelector(".btn");
+  suivant.addEventListener("click", () => {
+    let interval = 10;
+    countdown = setInterval(() => {
+      interval--;
+      // console.log(interval);
+      let progressWidth = (interval / 10) * 100;
+      if (interval >= 0) {
+        progress.style.width = progressWidth + "%";
+        time.innerHTML = interval + "s";
+      } else {
+        time.innerHTML = "time Over";
+        time.style.color = "red";
+        time.style.fontWeight = "bold";
+      }
+      // time.textContent = `${interval}s`;
+    }, 1000);
+  });
+}
+ProgressWtimer();
